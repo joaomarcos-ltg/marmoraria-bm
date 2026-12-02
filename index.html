@@ -125,6 +125,7 @@
       <!-- Links Públicos -->
       <nav id="navPublica" class="hidden lg:flex items-center gap-6 text-xs font-semibold text-zinc-300">
         <a href="#servicos" class="hover:text-white transition">Soluções Sob Medida</a>
+        <a href="#obras" class="hover:text-white transition">Obras Reais</a>
         <a href="#catalogo" class="hover:text-white transition">Catálogo de Pedras</a>
         <a href="#avaliacoes" class="hover:text-white transition">Clientes</a>
         <a href="#simulador-cliente" class="hover:text-white transition">Monte Seu Orçamento</a>
@@ -276,6 +277,46 @@
         </div>
       </div>
     </section>
+
+<!-- PORTFÓLIO DE OBRAS REAIS (FOTOS INSTALADAS) -->
+    <section id="obras" class="max-w-7xl mx-auto px-4 pb-16 space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-red-500">Portfólio Realizado</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">Obras Reais Executadas Sob Medida</h2>
+          <p class="text-xs text-zinc-400 mt-1">Clique em qualquer foto para ampliar ou solicite um orçamento parecido direto no WhatsApp.</p>
+        </div>
+
+        <!-- Filtros por Categoria -->
+        <div class="flex flex-wrap gap-2 text-xs">
+          <button onclick="filtrarObras('todas', this)" class="filtro-obra px-3.5 py-2 rounded-xl bg-red-600 text-white font-bold shadow-sm transition">Todas (17)</button>
+          <button onclick="filtrarObras('cozinhas', this)" class="filtro-obra px-3.5 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-zinc-300 font-bold hover:border-zinc-500 transition">Cozinhas &amp; Ilhas</button>
+          <button onclick="filtrarObras('banheiros', this)" class="filtro-obra px-3.5 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-zinc-300 font-bold hover:border-zinc-500 transition">Banheiros &amp; Lavabos</button>
+          <button onclick="filtrarObras('gourmet', this)" class="filtro-obra px-3.5 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-zinc-300 font-bold hover:border-zinc-500 transition">Áreas Gourmet</button>
+          <button onclick="filtrarObras('especiais', this)" class="filtro-obra px-3.5 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-zinc-300 font-bold hover:border-zinc-500 transition">Mesas &amp; Corporativo</button>
+        </div>
+      </div>
+
+      <!-- Grade das 17 Obras -->
+      <div id="gridObras" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- MODAL LIGHTBOX PARA AMPLIAR FOTO DA OBRA -->
+    <div id="modalLightboxObra" onclick="fecharLightboxObra(event)" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+      <div class="max-w-4xl w-full space-y-3 text-center relative">
+        <button onclick="fecharLightboxObra(event, true)" class="ml-auto block px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-red-600 text-white text-xs font-bold transition">Fechar ✕</button>
+        <img id="imgLightboxObra" src="" alt="Ampliação da obra" class="max-h-[75vh] mx-auto rounded-2xl border border-zinc-700 shadow-2xl object-contain">
+        <div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-left">
+          <div>
+            <h4 id="tituloLightboxObra" class="font-display font-bold text-white text-sm sm:text-base"></h4>
+            <p id="descLightboxObra" class="text-xs text-zinc-400"></p>
+          </div>
+          <button id="btnWhatsLightboxObra" class="shrink-0 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center gap-2 transition">
+            <i class="fa-brands fa-whatsapp"></i> Orçar Projeto Parecido
+          </button>
+        </div>
+      </div>
+    </div>
 
     <!-- CATÁLOGO VISUAL DE PEDRAS -->
     <section id="catalogo" class="bg-slate-100 border-y border-slate-300 py-16 px-4 text-slate-900">
@@ -1408,13 +1449,91 @@
       document.getElementById('modalPoliticas').classList.add('hidden');
     }
 
+const OBRAS = [
+      { img: "fotos/obras/IMG-20261202-WA0018.jpg", cat: "banheiros", tag: "Banheiros & Lavabos", titulo: "Lavabo com Cuba Esculpida", desc: "Granito Preto São Gabriel Escovado com acabamento em meia-esquadria 45°." },
+      { img: "fotos/obras/IMG-20261202-WA0057.jpg", cat: "cozinhas", tag: "Cozinhas & Ilhas", titulo: "Bancada de Cozinha Linear", desc: "Granito Preto São Gabriel Escovado texturizado com cuba de inox embutida." },
+      { img: "fotos/obras/IMG-20261202-WA0053.jpg", cat: "gourmet", tag: "Áreas Gourmet", titulo: "Área Gourmet & Churrasqueira", desc: "Bancada em L com saia alta e revestimento completo de churrasqueira em granito." },
+      { img: "fotos/obras/IMG-20261202-WA0062.jpg", cat: "especiais", tag: "Mesas & Corporativo", titulo: "Mesa de Jantar Sob Medida", desc: "Tampo retangular de 8 lugares em Quartzito Verde polido de alto padrão." },
+      { img: "fotos/obras/IMG-20261202-WA0027.jpg", cat: "cozinhas", tag: "Cozinhas & Ilhas", titulo: "Cozinha Integrada com Ilha Cascata", desc: "Granito Preto São Gabriel Polido com fechamento lateral em cascata." },
+      { img: "fotos/obras/IMG-20261202-WA0035.jpg", cat: "cozinhas", tag: "Cozinhas & Ilhas", titulo: "Ilha Gourmet em Quartzo", desc: "Bancada monolítica em Quartzo Branco/Cinza Claro com acabamento em cascata." },
+      { img: "fotos/obras/IMG-20261202-WA0051.jpg", cat: "banheiros", tag: "Banheiros & Lavabos", titulo: "Lavatório Suspenso com Cuba Esculpida", desc: "Granito Branco Itaúnas com saia alta e rampa oculta de escoamento." },
+      { img: "fotos/obras/IMG-20261202-WA0060.jpg", cat: "gourmet", tag: "Áreas Gourmet", titulo: "Ilha Gourmet com Mesa Acoplada", desc: "Projeto em dois níveis com cooktop integrado em Quartzito/Mármore branco." },
+      { img: "fotos/obras/IMG-20261202-WA0040.jpg", cat: "especiais", tag: "Mesas & Corporativo", titulo: "Mesa Redonda em Mármore Travertino", desc: "Tampo circular e base estrutural em cruz para área externa." },
+      { img: "fotos/obras/IMG-20261202-WA0029.jpg", cat: "cozinhas", tag: "Cozinhas & Ilhas", titulo: "Cozinha Planejada em L", desc: "Granito Preto São Gabriel Polido com frontão alto e recorte para cooktop." },
+      { img: "fotos/obras/IMG-20261202-WA0019.jpg", cat: "banheiros", tag: "Banheiros & Lavabos", titulo: "Bancada de Banheiro com Cuba Embutida", desc: "Granito Preto São Gabriel Escovado com acabamento acetinado." },
+      { img: "fotos/obras/IMG-20261202-WA0050.jpg", cat: "cozinhas", tag: "Cozinhas & Ilhas", titulo: "Ilha Central em Granito Preto", desc: "Acabamento em cascata combinado com painel ripado." },
+      { img: "fotos/obras/IMG-20261202-WA0058.jpg", cat: "especiais", tag: "Mesas & Corporativo", titulo: "Lavatório Coletivo Corporativo", desc: "Cuba contínua esculpida de 8 lugares em Granito Verde Ubatuba/Preto." },
+      { img: "fotos/obras/IMG-20261202-WA0020.jpg", cat: "banheiros", tag: "Banheiros & Lavabos", titulo: "Bancada Suspensa para Cuba de Apoio", desc: "Granito Preto São Gabriel Polido com saia alta em 45°." },
+      { img: "fotos/obras/IMG-20261202-WA0055.jpg", cat: "cozinhas", tag: "Cozinhas & Ilhas", titulo: "Bancada Seca e Molhada Integrada", desc: "Granito Preto São Gabriel Escovado com recorte para cooktop de 4 bocas." },
+      { img: "fotos/obras/IMG-20261202-WA0047.jpg", cat: "banheiros", tag: "Banheiros & Lavabos", titulo: "Lavabo Compacto Sob Medida", desc: "Cuba esculpida em Preto São Gabriel com prateleira integrada." },
+      { img: "fotos/obras/IMG-20261202-WA0045.jpg", cat: "banheiros", tag: "Banheiros & Lavabos", titulo: "Bancada Clássica em Mármore Travertino", desc: "Cuba oval embutida com prateleira inferior combinando." }
+    ];
+
+    function renderizarObras(filtro = 'todas') {
+      const grid = document.getElementById('gridObras');
+      if (!grid) return;
+      const lista = filtro === 'todas' ? OBRAS : OBRAS.filter(o => o.cat === filtro);
+      grid.innerHTML = lista.map((o, idx) => `
+        <article class="bg-zinc-900 rounded-3xl border border-zinc-800 hover:border-red-600/50 overflow-hidden flex flex-col justify-between shadow-lg transition group">
+          <div>
+            <div onclick="abrirLightboxObra('${o.img}', '${o.titulo}', '${o.desc}')" class="aspect-[4/3] w-full bg-zinc-950 relative overflow-hidden cursor-zoom-in border-b border-zinc-800">
+              <img src="${o.img}" alt="${o.titulo} - ${o.desc}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-zinc-950/85 border border-zinc-700 text-amber-400 text-[10px] font-bold uppercase tracking-wider shadow">${o.tag}</span>
+              <span class="absolute bottom-3 right-3 w-8 h-8 rounded-full bg-zinc-950/80 text-white flex items-center justify-center text-xs opacity-0 group-hover:opacity-100 transition"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+            </div>
+            <div class="p-5 space-y-1.5">
+              <h3 class="font-display text-lg font-bold text-white">${o.titulo}</h3>
+              <p class="text-xs text-zinc-400 leading-relaxed">${o.desc}</p>
+            </div>
+          </div>
+          <div class="p-5 pt-0">
+            <button onclick="orcarObraParecida('${o.titulo}')" class="w-full py-2.5 px-4 rounded-xl bg-zinc-950 hover:bg-emerald-600 border border-emerald-500/40 hover:border-emerald-500 text-emerald-400 hover:text-white font-bold text-xs flex items-center justify-center gap-2 transition">
+              <i class="fa-brands fa-whatsapp text-sm"></i>
+              <span>Orçar Projeto Parecido</span>
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function filtrarObras(cat, btn) {
+      renderizarObras(cat);
+      if (btn) {
+        document.querySelectorAll('.filtro-obra').forEach(b => {
+          b.className = 'filtro-obra px-3.5 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-zinc-300 font-bold hover:border-zinc-500 transition';
+        });
+        btn.className = 'filtro-obra px-3.5 py-2 rounded-xl bg-red-600 text-white font-bold shadow-sm transition';
+      }
+    }
+
+    function orcarObraParecida(tituloObra) {
+      const msg = `Olá equipe da *Marmoraria B&M*! Vi no portfólio do site a obra *"${tituloObra}"* e gostaria de solicitar um orçamento parecido.`;
+      window.open(`https://api.whatsapp.com/send?phone=${WHATS_BM}&text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function abrirLightboxObra(img, titulo, desc) {
+      document.getElementById('imgLightboxObra').src = img;
+      document.getElementById('tituloLightboxObra').innerText = titulo;
+      document.getElementById('descLightboxObra').innerText = desc;
+      document.getElementById('btnWhatsLightboxObra').onclick = () => orcarObraParecida(titulo);
+      document.getElementById('modalLightboxObra').classList.remove('hidden');
+    }
+
+    function fecharLightboxObra(e, force = false) {
+      if (force || e.target.id === 'modalLightboxObra') {
+        document.getElementById('modalLightboxObra').classList.add('hidden');
+      }
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       document.getElementById('outCtData').innerText = new Date().toLocaleDateString('pt-BR');
+      renderizarObras();
       renderizarPedras();
       atualizarExplicacaoBorda();
       atualizarContrato();
       if (window.location.hash === '#equipe') { alternarModoEquipe(); }
     });
+
   </script>
 </body>
 </html>
