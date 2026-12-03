@@ -66,7 +66,7 @@
     const PERFIS = {
       geral:  { nome: "Marmoraria B&M", cargo: "Atendimento & Projetos Sob Medida", tel: "5514996132244", foto: "" },
       grazy:  { nome: "Grazy - Marmoraria B&M", cargo: "Grazy • Comercial & Orçamentos", tel: "5514998955624", foto: "/fotos/grazy.jpg" },
-      bruno:  { nome: "Bruno - Marmoraria B&M", cargo: "Bruno • Direção & Medição Técnica", tel: "5514996132244", foto: "" },
+      bruno:  { nome: "Bruno - Marmoraria B&M", cargo: "Bruno • Direção & Medição Técnica", tel: "5514996132244", foto: "/fotos/bruno.jpg" },
       gisele: { nome: "Gisele - Marmoraria B&M", cargo: "Gisele • Projetos & Atendimento", tel: "5514996132244", foto: "/fotos/gisele.jpg" },
       michel: { nome: "Michel - Marmoraria B&M", cargo: "Michel • Direção & Projetos", tel: "5514996132244", foto: "/fotos/michel.jpg" }
     };
@@ -75,10 +75,11 @@
     const chave = (params.get("p") || "geral").toLowerCase();
     const perfil = PERFIS[chave] || PERFIS.geral;
 
-    document.getElementById("cargoPessoa").textContent = perfil.cargo; if(perfil.foto){ document.getElementById("avatarBox").innerHTML = `<img src="${perfil.foto}" class="w-full h-full object-cover">`; }
+    document.getElementById("cargoPessoa").textContent = perfil.cargo;
     if (perfil.foto) {
       document.getElementById("avatarBox").innerHTML = `<img src="${perfil.foto}" alt="${perfil.nome}" class="w-full h-full object-cover" />`;
     }
+    
     document.getElementById("btnWhats").href = `https://wa.me/${perfil.tel}?text=${encodeURIComponent("Olá! Vim pelo Cartão Digital da Marmoraria B&M.")}`;
     document.getElementById("qrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(window.location.href)}`;
 
