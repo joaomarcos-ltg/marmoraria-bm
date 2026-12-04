@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cartão Digital | Marmoraria B&M</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090b'/%3E%3Cpolygon points='28,12 36,12 18,52 10,52' fill='%23dc2626'/%3E%3Cpolygon points='42,12 50,12 32,52 24,52' fill='%2371717a'/%3E%3Cpolygon points='46,42 54,52 42,52' fill='%23dc2626'/%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -15,14 +16,19 @@
 
   <main class="w-full max-w-md bg-zinc-900/90 border border-zinc-800 rounded-3xl p-6 shadow-2xl backdrop-blur-md">
     <div class="text-center border-b border-zinc-800 pb-6">
-      <div class="w-24 h-24 mx-auto rounded-2xl bg-gradient-to-br from-amber-500 to-red-700 p-[2px] shadow-lg mb-3">
-        <div id="avatarBox" class="w-full h-full bg-zinc-950 rounded-2xl flex items-center justify-center overflow-hidden">
-          <span class="font-brand text-2xl font-bold text-amber-400 tracking-wider">B&M</span>
+      <div class="w-24 h-24 mx-auto rounded-2xl bg-gradient-to-br from-red-600 to-zinc-600 p-[2px] shadow-lg mb-3">
+        <div id="avatarBox" class="w-full h-full bg-zinc-950 rounded-2xl flex items-center justify-center overflow-hidden p-3">
+          <svg class="w-16 h-14" viewBox="0 0 76 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="34,6 45,6 19,58 8,58" fill="#DC2626"/>
+            <polygon points="52,6 63,6 37,58 26,58" fill="#71717A"/>
+            <polygon points="59,42 69,58 51,58" fill="#DC2626"/>
+          </svg>
         </div>
       </div>
-      <h1 class="font-brand text-xl font-bold tracking-wide text-white">MARMORARIA B&M</h1>
-      <p id="cargoPessoa" class="text-xs uppercase tracking-widest text-amber-400 font-bold mt-1">Atendimento & Projetos Sob Medida</p>
-      <p class="text-xs text-zinc-400 mt-2">Guaiçara, Lins e Região - SP</p>
+      <h1 class="text-2xl font-extrabold tracking-tight text-zinc-200 leading-none">B<span class="text-red-600">&amp;</span>M</h1>
+      <span class="text-[10px] uppercase tracking-[0.28em] text-zinc-400 font-bold mt-1 block">MARMORARIA</span>
+      <p id="cargoPessoa" class="text-xs uppercase tracking-widest text-red-400 font-bold mt-2.5">Atendimento &amp; Projetos Sob Medida</p>
+      <p class="text-xs text-zinc-400 mt-1.5">Guaiçara, Lins e Região - SP</p>
     </div>
 
     <div class="mt-6 space-y-3">
@@ -31,7 +37,7 @@
         <span>💬</span> Chamar no WhatsApp
       </a>
 
-      <a href="https://www.bmmarmoraria.com.br/#orcamento"
+      <a href="https://marmoraria-bm.legiaotecnica.br/#simulador-cliente"
          class="flex items-center justify-center gap-3 w-full py-3.5 px-4 rounded-2xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-extrabold shadow-lg transition">
         <span>📐</span> Solicitar Orçamento Online
       </a>
@@ -46,7 +52,7 @@
            class="flex items-center justify-center gap-2 py-3 px-3 rounded-2xl bg-zinc-950 hover:bg-zinc-800 border border-zinc-800 text-xs font-bold text-zinc-200 transition">
           <span>📍</span> Como Chegar
         </a>
-        <a href="https://www.bmmarmoraria.com.br"
+        <a href="https://marmoraria-bm.legiaotecnica.br"
            class="flex items-center justify-center gap-2 py-3 px-3 rounded-2xl bg-zinc-950 hover:bg-zinc-800 border border-zinc-800 text-xs font-bold text-zinc-200 transition">
           <span>🌐</span> Catálogo & Site
         </a>
@@ -91,7 +97,7 @@
         "ORG:Marmoraria B&M",
         `TEL;TYPE=CELL,VOICE:+${perfil.tel}`,
         "EMAIL:bmmarmoraria157@gmail.com",
-        "URL:https://www.bmmarmoraria.com.br",
+        "URL:https://marmoraria-bm.legiaotecnica.br",
         "ADR;TYPE=WORK:;;Av. Angelin Frizze, 35 B - Vila da Saúde;Guaiçara;SP;;Brasil",
         "END:VCARD"
       ].join("\n");
